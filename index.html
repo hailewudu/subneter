@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A friendly, instant IPv4 subnet calculator with binary breakdowns and clear networking guidance.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <title>Subneter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#" aria-label="Subneter home">
+    <img src="assets/logo.png" alt="Subneter Logo" class="brand-logo">
+    <span>Subneter<span class="brand-dot">.</span></span>
+</a>
+    <nav class="top-actions" aria-label="Main actions">
+      <a class="nav-link" href="https://github.com/hailewudu/subneter">Source Code</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch color theme"><span id="themeIcon">☼</span><span id="themeLabel">Light mode</span></button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> NETWORKING TOOLKIT <span class="eyebrow-line"></span> IPV4 / CIDR</div>
+      <h1>Make sense of your<br><span>subnet.</span></h1>
+      <p class="hero-copy"> Enter an address, choose a prefix, and get the network details explained in seconds.</p>
+      <div class="hero-pills"><span>⚡ Instant results</span><span>◈ Runs in your browser</span><span>✓ No sign-up required</span></div>
+    </section>
+
+    <section class="calculator-layout" aria-label="Subnet calculator">
+      <div class="panel input-panel">
+        <div class="panel-heading">
+          <div><div class="section-kicker">01 / YOUR NETWORK</div><h2>Enter an IP address</h2></div>
+          <span class="live-tag"><i></i> LIVE CALCULATION</span>
+        </div>
+        <label for="ipInput">IPv4 address</label>
+        <div class="ip-input-wrap"><span class="input-icon">⌁</span><input id="ipInput" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.10" aria-describedby="ipHelp"></div>
+        <div class="field-help" id="ipHelp">Example: <button class="text-button" type="button" data-example="192.168.1.10">192.168.1.10</button> or <button class="text-button" type="button" data-example="10.0.0.25">10.0.0.25</button></div>
+
+        <div class="prefix-heading"><label for="cidrInput">CIDR prefix</label><span class="prefix-value" id="prefixValue">/24</span></div>
+        <input id="cidrInput" class="range-input" type="range" min="0" max="32" value="24">
+        <div class="range-labels"><span>/0 · Large network</span><span>/32 · Single address</span></div>
+        <div class="prefix-select-wrap"><span>Or choose a prefix</span><select id="prefixSelect" aria-label="Choose CIDR prefix"></select></div>
+
+        <div class="quick-presets"><span>QUICK PRESETS</span><div class="preset-buttons">
+          <button type="button" data-prefix="8">/8</button><button type="button" data-prefix="16">/16</button><button class="selected" type="button" data-prefix="24">/24</button><button type="button" data-prefix="27">/27</button><button type="button" data-prefix="30">/30</button><button type="button" data-prefix="32">/32</button>
+        </div></div>
+        <div id="errorMessage" class="error-message" role="alert" hidden></div>
+        <div class="input-note"><span>🔒</span> Your calculations are becoming easy.</div>
+      </div>
+
+      <div class="results-column">
+        <div class="results-topline"><div><div class="section-kicker">02 / NETWORK BREAKDOWN</div><h2>Your subnet at a glance</h2></div><span class="updated-label"><span class="live-dot"></span> Updates as you type</span></div>
+        <div class="stats-grid">
+          <article class="result-card primary-result"><div class="card-top"><span>NETWORK ADDRESS</span><span class="card-symbol">⌂</span></div><strong id="networkAddress">192.168.1.0</strong><div class="card-foot">The first address in this subnet</div><button class="copy-button" data-copy="networkAddress" aria-label="Copy network address">Copy ↗</button></article>
+          <article class="result-card"><div class="card-top"><span>BROADCAST ADDRESS</span><span class="card-symbol">⌁</span></div><strong id="broadcastAddress">192.168.1.255</strong><div class="card-foot">Used to reach all hosts in the subnet</div><button class="copy-button" data-copy="broadcastAddress" aria-label="Copy broadcast address">Copy ↗</button></article>
+          <article class="result-card"><div class="card-top"><span>SUBNET MASK</span><span class="card-symbol">▦</span></div><strong id="subnetMask">255.255.255.0</strong><div class="card-foot" id="wildcardText">Wildcard: 0.0.0.255</div><button class="copy-button" data-copy="subnetMask" aria-label="Copy subnet mask">Copy ↗</button></article>
+          <article class="result-card"><div class="card-top"><span>USABLE HOSTS</span><span class="card-symbol">◎</span></div><strong id="usableHosts">254</strong><div class="card-foot" id="hostCountNote">256 total addresses · 2 reserved</div></article>
+          <article class="result-card"><div class="card-top"><span>FIRST USABLE HOST</span><span class="card-symbol">↳</span></div><strong id="firstHost">192.168.1.1</strong><div class="card-foot">First assignable host address</div><button class="copy-button" data-copy="firstHost" aria-label="Copy first host">Copy ↗</button></article>
+          <article class="result-card"><div class="card-top"><span>LAST USABLE HOST</span><span class="card-symbol">↲</span></div><strong id="lastHost">192.168.1.254</strong><div class="card-foot">Last assignable host address</div><button class="copy-button" data-copy="lastHost" aria-label="Copy last host">Copy ↗</button></article>
+        </div>
+        <div class="range-card">
+          <div class="range-card-heading"><div><div class="section-kicker">ADDRESS RANGE</div><h3>Where devices can live</h3></div><span id="cidrSummary" class="cidr-chip">192.168.1.0/24</span></div>
+          <div class="range-visual"><div class="range-end"><span>NETWORK</span><strong id="rangeStart">.0</strong></div><div class="range-track"><div class="range-track-fill"></div><span class="range-track-dot"></span></div><div class="range-end right"><span>BROADCAST</span><strong id="rangeEnd">.255</strong></div></div>
+          <div class="range-caption"><span id="rangeDescription">254 addresses available for devices</span><span id="addressClass">Private range · Class C</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-grid">
+      <article class="panel binary-panel">
+        <div class="panel-heading"><div><div class="section-kicker">03 / UNDER THE HOOD</div><h2>Binary representation</h2></div><span class="mini-badge">8 BITS × 4</span></div>
+        <p class="subtext">IPv4 addresses are 32 bits long. Each group of eight bits is called an octet.</p>
+        <div class="binary-row"><div class="binary-label"><span>IP ADDRESS</span><strong id="binaryIpDecimal">192.168.1.10</strong></div><div class="octets" id="binaryIp"></div></div>
+        <div class="binary-row"><div class="binary-label"><span>SUBNET MASK</span><strong id="binaryMaskDecimal">255.255.255.0</strong></div><div class="octets mask-octets" id="binaryMask"></div></div>
+        <div class="bit-legend"><span><i class="network-key"></i> Network bits</span><span><i class="host-key"></i> Host bits</span><span class="bit-count" id="bitCount">24 network · 8 host</span></div>
+      </article>
+      <aside class="panel insight-panel">
+        <div class="section-kicker">A LITTLE CONTEXT</div><h2 id="insightTitle">What does /24 mean?</h2>
+        <p id="insightText">The first 24 bits identify the network. The remaining 8 bits identify individual devices within it.</p>
+        <div class="insight-divider"></div>
+        <div class="insight-stat"><span>NETWORK BITS</span><strong id="networkBits">24</strong></div>
+        <div class="insight-stat"><span>HOST BITS</span><strong id="hostBits">8</strong></div>
+        <div class="insight-stat"><span>TOTAL ADDRESSES</span><strong id="totalAddresses">256</strong></div>
+      </aside>
+    </section>
+
+    <section class="guide-section" id="guide">
+      <div class="guide-intro"><div class="section-kicker">04 / QUICK LEARNING</div><h2>Subnetting, made<br><span>less mysterious.</span></h2><p>New to subnetting? Here's a quick guide to what these numbers actually mean.</p></div>
+      <div class="guide-cards">
+        <article class="guide-card"><span class="guide-icon">⌂</span><h3>Network address</h3><p>Identifies the subnet itself. It is not normally assigned to an individual device.</p></article>
+        <article class="guide-card"><span class="guide-icon">◉</span><h3>Broadcast address</h3><p>The final address in a traditional IPv4 subnet, used to send traffic to all hosts on that subnet.</p></article>
+        <article class="guide-card"><span class="guide-icon">/</span><h3>CIDR prefix</h3><p>The number after the slash tells you how many of the 32 bits belong to the network portion.</p></article>
+        <article class="guide-card"><span class="guide-icon">#</span><h3>Usable hosts</h3><p>For conventional subnets, network and broadcast addresses are reserved, leaving the addresses between them for hosts.</p></article>
+      </div>
+    </section>
+
+    <section class="tip-banner"><div class="tip-icon">✦</div><div><strong>Good to know</strong><p>Very small subnets have special rules. A <code>/31</code> is commonly used for point-to-point links, while a <code>/32</code> represents one individual address. This calculator applies those conventions.</p></div></section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><a class="brand" href="#"><img src="assets/logo.png" alt="Subneter Logo" class="brand-logo"><span>Subneter<span class="brand-dot">.</span></span></a><p>Built for curious minds and practical networks.</p><span class="copyright">© <span id="year"></span> HAWTEC</span></div>
+      <div class="footer-links"><span class="footer-label">FIND ME ONLINE</span><a class="portfolio-link" href="https://YOUR-PORTFOLIO-URL" target="_blank" rel="noopener noreferrer"><span>↗</span> Explore my portfolio</a><a class="github-link" href="https://github.com/hailewudu/subneter" target="_blank" rel="noopener noreferrer"><span>⌘</span> View source on GitHub</a><small>Update these two links in <code>index.html</code> with your own URLs.</small></div>
+      <a class="back-top" href="#">Back to top ↑</a>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
